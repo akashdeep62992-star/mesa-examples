@@ -130,7 +130,10 @@ class AntibodyAgent(CellularAgent):
         # Chase a valid virus target
         else:
             if getattr(target, "space", None) is not None:
-                vec = np.array(target.position) - np.array(self.position)
+                # On a torus the shortest way can lead across an edge
+                vec = self.space.calculate_difference_vector(
+                    self.position, agents=[target]
+                )[0]
                 dist = np.linalg.norm(vec)
                 if dist > self.speed:
                     self.direction = vec / dist
